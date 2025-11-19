@@ -1,0 +1,53 @@
+package com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql;
+
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
+
+@Entity
+@Table(name = "payment_order", indexes = {
+        @Index(name = "idx_payment_order_external", columnList = "external_reference_id")
+})
+@Getter
+@Setter
+public class PaymentOrderEntity {
+
+    @Id
+    @Column(name = "id", length = 36)
+    private String id;
+
+    @Column(name = "external_reference_id", length = 100, nullable = false)
+    private String externalReferenceId;
+
+    @Column(name = "debtor_account", length = 50, nullable = false)
+    private String debtorAccount;
+
+    @Column(name = "creditor_account", length = 50, nullable = false)
+    private String creditorAccount;
+
+    @Column(name = "amount", precision = 18, scale = 2, nullable = false)
+    private BigDecimal amount;
+
+    @Column(name = "currency", length = 3, nullable = false)
+    private String currency;
+
+    @Column(name = "remittance_info", length = 255)
+    private String remittanceInfo;
+
+    @Column(name = "execution_date")
+    private LocalDate executionDate;
+
+    @Column(name = "status", length = 50, nullable = false)
+    private String status;
+
+    @Column(name = "created_at", nullable = false)
+    private OffsetDateTime createdAt;
+
+    @Column(name = "last_updated_at")
+    private OffsetDateTime lastUpdatedAt;
+}
