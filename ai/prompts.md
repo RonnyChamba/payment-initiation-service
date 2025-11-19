@@ -11,3 +11,12 @@ Te voy a dar un WSDL de un servicio SOAP que maneja órdenes de pago. Resume:
 # Con base en el resumen del WSDL (adjunto), propón un mapping hacia el estándar BIAN Payment Initiation / PaymentOrder.
 
 Incluye: recursos REST (paths), modelos (campos), y estados (enum). Sugiere un OpenAPI.yml base con endpoints POST /payment-initiation/payment-orders, GET /payment-initiation/payment-orders/{id} y GET /.../status.
+
+
+# Generar interfaces y clases Java a partir del .yaml
+
+Ahora devuelveme la configuracion necesaria agregar sobre el archivo pom.xml para generar las clases e interfaces de Java
+a partir del archivo payment-order.yaml.
+
+Dame paso a paso que plugins y depedencias compatibles con java 17 se deben agregar, ademas dame consideraciones a tener en cuenta
+para esta etapa.

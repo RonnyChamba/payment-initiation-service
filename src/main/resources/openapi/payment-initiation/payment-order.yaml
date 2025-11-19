@@ -1,0 +1,142 @@
+openapi: 3.0.3
+info:
+  title: Payment Initiation - Payment Orders API
+  version: "1.0.0"
+  description: REST API aligned to BIAN Payment Initiation / PaymentOrder.
+
+servers:
+  - url: http://localhost:8080
+
+paths:
+
+  /payment-initiation/payment-orders:
+    post:
+      summary: Initiate a new payment order
+      operationId: createPaymentOrder
+      tags: [PaymentOrder]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentOrderInitiationRequest'
+      responses:
+        '201':
+          description: Payment order created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentOrderInitiationResponse'
+        '400':
+          description: Invalid request
+
+  /payment-initiation/payment-orders/{id}:
+    get:
+      summary: Retrieve payment order
+      operationId: getPaymentOrderById
+      tags: [PaymentOrder]
+      parameters:
+        - $ref: '#/components/parameters/PaymentOrderId'
+      responses:
+        '200':
+          description: Payment order details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentOrder'
+        '404':
+          description: Not found
+
+  /payment-initiation/payment-orders/{id}/status:
+    get:
+      summary: Retrieve payment order status
+      operationId: getPaymentOrderStatus
+      tags: [PaymentOrder]
+      parameters:
+        - $ref: '#/components/parameters/PaymentOrderId'
+      responses:
+        '200':
+          description: Payment order status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentOrderStatusResponse'
+        '404':
+          description: Not found
+
+components:
+
+  parameters:
+    PaymentOrderId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+
+  schemas:
+
+    PaymentOrderInitiationRequest:
+      type: object
+      required: [externalReferenceId, debtorAccount, creditorAccount, amount, currency, executionDate]
+      properties:
+        externalReferenceId:
+          type: string
+        debtorAccount:
+          type: string
+        creditorAccount:
+          type: string
+        amount:
+          type: number
+          format: double
+        currency:
+          type: string
+        remittanceInfo:
+          type: string
+        executionDate:
+          type: string
+          format: date
+
+    PaymentOrderInitiationResponse:
+      type: object
+      properties:
+        paymentOrderId:
+          type: string
+        status:
+          type: string
+
+    PaymentOrder:
+      type: object
+      properties:
+        paymentOrderId:
+          type: string
+        externalReferenceId:
+          type: string
+        debtorAccount:
+          type: string
+        creditorAccount:
+          type: string
+        amount:
+          type: number
+        currency:
+          type: string
+        remittanceInfo:
+          type: string
+        executionDate:
+          type: string
+        status:
+          type: string
+        lastUpdatedAt:
+          type: string
+          format: date-time
+
+    PaymentOrderStatusResponse:
+      type: object
+      properties:
+        paymentOrderId:
+          type: string
+        status:
+          type: string
+        lastUpdatedAt:
+          type: string
+          format: date-time

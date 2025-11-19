@@ -13,3 +13,20 @@ la aplicación.
 
 El prompt que se le dio a chatgpt fue bien claro, ello permitio que la  ai genere todos los paths, parametros,schemas y nomenclaturas
 de los objetos en base al wsdl que se le compatio. Para este escenario no fue necesario realizar algun ajuste a nivel de estructura.
+
+
+
+# Analisis generación de interfaces a partir openapi.yaml
+
+La respuesta que nos dia la ai nos dios un punto de partida para configurar tanto el plugin para generar
+la clases como las depedencias necesarias que se debian agregar.
+
+Se realizo varios ajustes en el plugin `openapi-generator-maven-plugin` , se modifico el paquete base de la salida
+de las clases generadas, ademas se agregaron las siguiente propiedades:
+
+`<useJakartaEe>true</useJakartaEe>
+<interfaceOnly>true</interfaceOnly>
+<openApiNullable>false</openApiNullable>
+<nullableReferences>false</nullableReferences>`
+
+con la finalidad de ajustar la compatibilidad de la clases generadas con jakarta y java 17.
