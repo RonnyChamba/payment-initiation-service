@@ -1,6 +1,7 @@
 package com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql.mapper;
 
 import com.serviciosrchamba.ec.api.model.PaymentOrderInitiationRequest;
+import com.serviciosrchamba.ec.api.model.PaymentOrderInitiationResponse;
 import com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql.PaymentOrderEntity;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -16,4 +17,8 @@ public interface IOrderMapper {
     @Mapping(target = "amount", source = "instructedAmount.amount")
     @Mapping(target = "currency", source = "instructedAmount.currency")
     PaymentOrderEntity toPaymentOrder(PaymentOrderInitiationRequest request);
+
+
+    @Mapping(target = "paymentOrderId", source = "id")
+    PaymentOrderInitiationResponse toPaymentOrderResponse(PaymentOrderEntity request);
 }

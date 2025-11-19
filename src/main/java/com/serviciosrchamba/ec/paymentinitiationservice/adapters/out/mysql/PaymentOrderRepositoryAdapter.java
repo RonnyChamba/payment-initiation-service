@@ -18,8 +18,7 @@ public class PaymentOrderRepositoryAdapter implements PaymentOrderRepositoryPort
     @Override
     public PaymentOrderInitiationResponse createPaymentOrder(PaymentOrderInitiationRequest request) {
         var entitySaved = jpa.save(IOrderMapper.INSTANCE.toPaymentOrder(request));
-
-        return null;
+        return IOrderMapper.INSTANCE.toPaymentOrderResponse(entitySaved);
     }
 
     @Override
