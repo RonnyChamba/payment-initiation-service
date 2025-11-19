@@ -78,22 +78,50 @@ components:
 
     PaymentOrderInitiationRequest:
       type: object
-      required: [externalReferenceId, debtorAccount, creditorAccount, amount, currency, executionDate]
+      required:
+        - externalReference
+        - debtorAccount
+        - creditorAccount
+        - instructedAmount
+        - requestedExecutionDate
       properties:
-        externalReferenceId:
+        externalReference:
           type: string
+          minLength: 1
+
         debtorAccount:
-          type: string
+          type: object
+          required: [ iban ]
+          properties:
+            iban:
+              type: string
+              minLength: 1
+
         creditorAccount:
+          type: object
+          required: [ iban ]
+          properties:
+            iban:
+              type: string
+              minLength: 1
+
+        instructedAmount:
+          type: object
+          required: [ amount, currency ]
+          properties:
+            amount:
+              type: number
+              format: double
+              minimum: 0
+              exclusiveMinimum: true
+            currency:
+              type: string
+              minLength: 1
+
+        remittanceInformation:
           type: string
-        amount:
-          type: number
-          format: double
-        currency:
-          type: string
-        remittanceInfo:
-          type: string
-        executionDate:
+
+        requestedExecutionDate:
           type: string
           format: date
 
@@ -110,7 +138,7 @@ components:
       properties:
         paymentOrderId:
           type: string
-        externalReferenceId:
+        externalReference:
           type: string
         debtorAccount:
           type: string
@@ -120,9 +148,9 @@ components:
           type: number
         currency:
           type: string
-        remittanceInfo:
+        remittanceInformation:
           type: string
-        executionDate:
+        requestedExecutionDate:
           type: string
         status:
           type: string

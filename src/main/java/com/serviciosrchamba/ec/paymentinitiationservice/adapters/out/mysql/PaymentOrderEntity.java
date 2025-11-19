@@ -37,10 +37,10 @@ public class PaymentOrderEntity {
     private String currency;
 
     @Column(name = "remittance_info", length = 255)
-    private String remittanceInfo;
+    private String remittanceInformation;
 
     @Column(name = "execution_date")
-    private LocalDate executionDate;
+    private LocalDate requestedExecutionDate;
 
     @Column(name = "status", length = 50, nullable = false)
     private String status;

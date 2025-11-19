@@ -1,3 +1,6 @@
+# Prompt Usados
+
+
 # Analisis WSDL
 
 Te voy a dar un WSDL de un servicio SOAP que maneja órdenes de pago. Resume:
@@ -20,3 +23,15 @@ a partir del archivo payment-order.yaml.
 
 Dame paso a paso que plugins y depedencias compatibles con java 17 se deben agregar, ademas dame consideraciones a tener en cuenta
 para esta etapa.
+
+# Ajustes en el archivo payment-order.yaml
+
+Realiza un ajuste en el siguiente archivo payment-order.yaml para modificar algunas propiedades del schema PaymentOrderInitiationRequest.
+
+Cambia el tipo de dato de las siguientes propiedades: debtorAccount,creditorAccount y instructedAmount por la
+siguiente estructura:
+- debtorAccount debe ser de tipos object y contener la propiedad iban de tipo String
+- creditorAccount debe ser de tipos object y contener la propiedad iban de tipo String
+- instructedAmount debe ser de tipo objet y contener las propiedades amount y  currency
+
+Dame solo la seccion a modificar con los cambios respectivos.

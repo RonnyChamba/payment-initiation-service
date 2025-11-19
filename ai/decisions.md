@@ -1,3 +1,6 @@
+# Validacion humana
+
+
 # Analisis del wsdl
 El analisis por parte de chatgpt fue bastante bueno, ya que me resumio todas las operaciones presentes en el WSDL,
 incluyento tanto los request,response y tipos, además de los posibles objetos que puedo crear en Java para
@@ -30,3 +33,14 @@ de las clases generadas, ademas se agregaron las siguiente propiedades:
 <nullableReferences>false</nullableReferences>`
 
 con la finalidad de ajustar la compatibilidad de la clases generadas con jakarta y java 17.
+
+
+# Ajustes en el archivo payment-order.yaml
+
+Si bien la ai nos refactorizo el schema PaymentOrderInitiationRequest, hicimos un ajuste adicional
+al que nos  refactorizo, agregar la propiedad   minLength: 1 a todas las propiedades que son
+de tipo String para asegurarnos que no venga vacias aunque ya valida que no sea null pero permitia
+cadenas vacias.
+
+Asi mismo para el monto se agrego las propiedades: minimum: 0 y exclusiveMinimum: true para que no
+permite el valor de 0
