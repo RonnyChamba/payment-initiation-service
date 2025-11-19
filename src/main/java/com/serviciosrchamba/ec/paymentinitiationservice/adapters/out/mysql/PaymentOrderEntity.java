@@ -1,6 +1,7 @@
 package com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql;
 
 
+import com.serviciosrchamba.ec.paymentinitiationservice.domain.model.PaymentOrderStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -8,6 +9,7 @@ import lombok.Setter;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.util.UUID;
 
 @Entity
 @Table(name = "payment_order", indexes = {
@@ -22,7 +24,7 @@ public class PaymentOrderEntity {
     private String id;
 
     @Column(name = "external_reference_id", length = 100, nullable = false)
-    private String externalReferenceId;
+    private String externalReference;
 
     @Column(name = "debtor_account", length = 50, nullable = false)
     private String debtorAccount;
@@ -50,4 +52,11 @@ public class PaymentOrderEntity {
 
     @Column(name = "last_updated_at")
     private OffsetDateTime lastUpdatedAt;
+
+    @PrePersist
+    public void prePersist() {
+        id = UUID.randomUUID().toString();
+        status = PaymentOrderStatus.PENDING.name();
+        createdAt = OffsetDateTime.now();
+    }
 }

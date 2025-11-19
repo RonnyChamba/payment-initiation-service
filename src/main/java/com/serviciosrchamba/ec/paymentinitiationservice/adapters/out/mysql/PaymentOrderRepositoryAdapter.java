@@ -4,6 +4,7 @@ import com.serviciosrchamba.ec.api.model.PaymentOrder;
 import com.serviciosrchamba.ec.api.model.PaymentOrderInitiationRequest;
 import com.serviciosrchamba.ec.api.model.PaymentOrderInitiationResponse;
 import com.serviciosrchamba.ec.api.model.PaymentOrderStatusResponse;
+import com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql.mapper.IOrderMapper;
 import com.serviciosrchamba.ec.paymentinitiationservice.domain.port.PaymentOrderRepositoryPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -16,6 +17,8 @@ public class PaymentOrderRepositoryAdapter implements PaymentOrderRepositoryPort
 
     @Override
     public PaymentOrderInitiationResponse createPaymentOrder(PaymentOrderInitiationRequest request) {
+        var entitySaved = jpa.save(IOrderMapper.INSTANCE.toPaymentOrder(request));
+
         return null;
     }
 
