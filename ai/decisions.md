@@ -44,3 +44,20 @@ cadenas vacias.
 
 Asi mismo para el monto se agrego las propiedades: minimum: 0 y exclusiveMinimum: true para que no
 permite el valor de 0
+
+# Ajustes para el prompt Junit Test
+
+Se realizaron ajuste en la forma como se crean e injectan los mocks a la clase de test,
+se agrego la anotacion @ExtendWith(MockitoExtension.class) sobre las clases.
+
+se quito la forma como se inicilizan los mocks, por ejempplo:
+`@BeforeEach
+void setup() {
+repository = mock(PaymentOrderRepositoryPort.class);
+useCase = new GetPaymentOrderUseCase(repository);
+}`
+
+se cambio por las anotaciones @Mock y @InjectMocks, se hizo ajustes en la sintaxis para java 17.
+
+Se agreggo en cada test la verificacion del llamado al metodo que se hace mock para asegurar que se
+esta llamando al metodo,

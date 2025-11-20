@@ -35,3 +35,12 @@ siguiente estructura:
 - instructedAmount debe ser de tipo objet y contener las propiedades amount y  currency
 
 Dame solo la seccion a modificar con los cambios respectivos.
+
+
+
+# Generación de Unit Tests
+
+
+Generar tests unitarios para Spring Boot 3: lógica de dominio, MapStruct y validación de @Valid
+usa Java la sintaxis de Java 17 y Junit5 y Mockito, genera dos casos de pruebas para los casos
+donde obtenemos informacion, para el segundo caso valida que lanze la exception NotFoundException.
