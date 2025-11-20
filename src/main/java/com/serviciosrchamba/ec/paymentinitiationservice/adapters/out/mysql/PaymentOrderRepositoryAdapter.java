@@ -23,7 +23,9 @@ public class PaymentOrderRepositoryAdapter implements PaymentOrderRepositoryPort
 
     @Override
     public PaymentOrder getPaymentOrderById(String id) {
-        return null;
+        return jpa.findById(id)
+                .map(IOrderMapper.INSTANCE::toDTOResponse)
+                .orElse(null);
     }
 
     @Override

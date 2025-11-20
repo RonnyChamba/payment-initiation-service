@@ -21,7 +21,7 @@ public class PaymentOrderEntity {
 
     @Id
     @Column(name = "id", length = 36)
-    private String id;
+    private String paymentOrderId;
 
     @Column(name = "external_reference_id", length = 100, nullable = false)
     private String externalReference;
@@ -55,7 +55,7 @@ public class PaymentOrderEntity {
 
     @PrePersist
     public void prePersist() {
-        id = UUID.randomUUID().toString();
+        paymentOrderId = UUID.randomUUID().toString();
         status = PaymentOrderStatus.PENDING.name();
         createdAt = OffsetDateTime.now();
     }
