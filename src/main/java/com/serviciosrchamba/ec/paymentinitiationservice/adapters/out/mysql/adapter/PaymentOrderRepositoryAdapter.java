@@ -1,10 +1,11 @@
-package com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql;
+package com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql.adapter;
 
 import com.serviciosrchamba.ec.api.model.PaymentOrder;
 import com.serviciosrchamba.ec.api.model.PaymentOrderInitiationRequest;
 import com.serviciosrchamba.ec.api.model.PaymentOrderInitiationResponse;
 import com.serviciosrchamba.ec.api.model.PaymentOrderStatusResponse;
 import com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql.mapper.IOrderMapper;
+import com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql.repository.PaymentOrderJpaRepository;
 import com.serviciosrchamba.ec.paymentinitiationservice.domain.port.PaymentOrderRepositoryPort;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;

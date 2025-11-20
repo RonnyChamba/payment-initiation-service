@@ -1,4 +1,4 @@
-package com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql;
+package com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql.entity;
 
 
 import com.serviciosrchamba.ec.paymentinitiationservice.domain.model.PaymentOrderStatus;

@@ -1,5 +1,6 @@
-package com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql;
+package com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql.repository;
 
+import com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql.entity.PaymentOrderEntity;
 import com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql.projection.PaymentOrderStatusProjection;
 import org.springframework.data.jpa.repository.JpaRepository;
 
