@@ -30,6 +30,8 @@ public class PaymentOrderRepositoryAdapter implements PaymentOrderRepositoryPort
 
     @Override
     public PaymentOrderStatusResponse getStatus(String id) {
-        return null;
+        return jpa.findByPaymentOrderId(id)
+                .map(IOrderMapper.INSTANCE::toStatusResponse)
+                .orElse(null);
     }
 }

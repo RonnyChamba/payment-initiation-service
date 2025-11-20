@@ -3,7 +3,9 @@ package com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql.mapp
 import com.serviciosrchamba.ec.api.model.PaymentOrder;
 import com.serviciosrchamba.ec.api.model.PaymentOrderInitiationRequest;
 import com.serviciosrchamba.ec.api.model.PaymentOrderInitiationResponse;
+import com.serviciosrchamba.ec.api.model.PaymentOrderStatusResponse;
 import com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql.PaymentOrderEntity;
+import com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql.projection.PaymentOrderStatusProjection;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.factory.Mappers;
@@ -24,4 +26,6 @@ public interface IOrderMapper {
     PaymentOrderInitiationResponse toPaymentOrderResponse(PaymentOrderEntity request);
 
     PaymentOrder toDTOResponse(PaymentOrderEntity source);
+
+    PaymentOrderStatusResponse toStatusResponse(PaymentOrderStatusProjection source);
 }
