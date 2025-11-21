@@ -58,3 +58,88 @@ la informacion. Prueba asserciones para los codigo https comunies. Dame pasos a 
 Genera un archivo Dockerfile multistage y un archivo docker-compose donde en este ultimo incluyas el servicio depayment
 y ademas requiere que levantes un servicio de mysql. Para el servicio de api payment declara las variables de entorno
 para la configuracion del datasource de JPA. Para el servicio de mysql crea una base de datos vacia llamada paymentdb.
+
+
+# Prompt: Generación de README corporativo para el microservicio Payment Order API
+
+Quiero que generes un archivo README.md con un estilo corporativo y profesional para un microservicio desarrollado en Java 17 y Spring Boot 3.3.7, correspondiente a la migración de un servicio SOAP hacia un servicio REST.
+
+El README debe incluir lo siguiente:
+
+1. **Contexto del proyecto**
+   - Explicar que este microservicio forma parte del proceso de migración que realiza una entidad bancaria.
+   - Indicar que se migró desde un servicio SOAP a REST utilizando la metodología Contract-First.
+
+2. **Metodología aplicada**
+   - Contract-First usando OpenAPI 3.0.
+   - Indicar la ubicación del archivo `openapi/openapi-draft.yaml`.
+   - Indicar la ubicación del contrato final: `src/main/resources/openapi/payment-order.yaml`.
+   - Especificar la configuración usada para generar los contratos:
+        ```
+        <apiPackage>com.serviciosrchamba.ec.api</apiPackage>
+        <modelPackage>com.serviciosrchamba.ec.api.model</modelPackage>
+        <output>${project.build.directory}/generated-sources/openapi</output>
+        ```
+   - Indicar los comandos necesarios:
+      - `mvn clean generate-sources`
+      - `mvn compile` (para MapStruct)
+
+3. **Documentación generada con IA**
+   - Explicar que existe una carpeta `ai/` con:
+      - `prompts.md`
+      - `decisions.md`
+      - `generations/` (respuestas completas)
+   - Explicar que esto permite mantener trazabilidad del trabajo asistido con IA.
+
+4. **Configuración local**
+   - Indicar que el usuario debe copiar `application.properties.dist` a `application.properties`.
+   - Indicar que debe configurar:
+        ```
+        spring.datasource.url=${SPRING_DATASOURCE_URL}
+        spring.datasource.username=${SPRING_DATASOURCE_USERNAME}
+        spring.datasource.password=${SPRING_DATASOURCE_PASSWORD}
+        spring.jpa.hibernate.ddl-auto=${SPRING_JPA_HIBERNATE_DDL_AUTO}
+        ```
+
+5. **Ejecución local**
+   - Explicar cómo levantarlo con Maven.
+
+6. **Ejecución con Docker**
+   - Indicar que se proveen:
+      - Dockerfile
+      - docker-compose.yaml
+   - Indicar que el comando principal es:
+        ```
+        docker-compose up -d
+        ```
+   - Especificar que el servicio levanta:
+      - API Payment Order
+      - MySQL
+   - Explicar que el puerto del host es 3307 aunque internamente es 3306.
+
+7. **Tecnologías utilizadas**
+   - Java 17, Spring Boot 3.3.7, JPA, MapStruct, OpenAPI 3.0,
+     Docker, Docker Compose, JUnit 5, Mockito, Testcontainers,
+     Checkstyle, SpotBugs.
+
+8. **Pruebas**
+   - Unitarias: JUnit + Mockito.
+   - Integración: Testcontainers.
+   - Calidad: Checkstyle + SpotBugs.
+   - Indicar exclusiones de SpotBugs para clases generadas.
+
+9. **Estructura del proyecto**
+   - Incluir un árbol resumido mostrando:
+      - src/main/java
+      - src/main/resources
+      - openapi/
+      - ai/
+      - Dockerfile
+      - docker-compose.yaml
+
+10. **Tono del README**
+   - Formal, corporativo, profesional.
+   - Dirigido a unidades técnicas de una entidad bancaria.
+   - Con secciones bien estructuradas y lenguaje claro.
+
+Genera el README con todos estos puntos, en Markdown, y listo para copiar.
