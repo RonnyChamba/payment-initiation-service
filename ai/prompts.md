@@ -51,3 +51,10 @@ donde obtenemos informacion, para el segundo caso valida que lanze la exception 
 Requiero que generes 3 pruebas de integración utilizando testContainer  para mysql, considera 
 los casos de uso que hemos venido trabajando. Prueba varios escenarios, desde la capa entrada Rest hasta que se persiste 
 la informacion. Prueba asserciones para los codigo https comunies. Dame pasos a considerar para los test con el objetivo de asegurar la calidad del codigo.
+
+
+# Generar Dockerfile y docker-compose
+
+Genera un archivo Dockerfile multistage y un archivo docker-compose donde en este ultimo incluyas el servicio depayment
+y ademas requiere que levantes un servicio de mysql. Para el servicio de api payment declara las variables de entorno
+para la configuracion del datasource de JPA. Para el servicio de mysql crea una base de datos vacia llamada paymentdb.

@@ -68,4 +68,13 @@ La ai me proporciono una base para mis pruebas de integracion, sin embargo se hi
 aprovechando que springBott >3.1.
 
 Se agregaron varias casos de unos para validar la excepciones NotFounException y Error de campos obligatorios
-de nuestros controladores. Se agrego mas asserEqual en cada prueba para calid
+de nuestros controladores. Se agrego mas asserEqual en cada prueba para calida
+
+# Generar Dockerfile y docker-compose
+
+Se realizo un ajuste en el puerto que se mapea mysql, se cambio 3306 a 3307, debido a que en mi local ya tengo un
+contenedor en ese puerto, se ajusto la url de conexion del microservio.
+
+Ademas se realizo una validacion de las dependencias descargadas para comprobar si no son muy pesadas.
+
+No fue necesario realizar mas cambios.
