@@ -74,4 +74,4 @@ Guarda esto como:
 📄 openapi/openapi.yaml
 
 Puedes ver el archivo de especificación aquí:  
-[Ver payment-api.yaml](../../openapi/openapi.yaml)
+[Ver payment-api.yaml](../../openapi/openapi-draft.yaml)
