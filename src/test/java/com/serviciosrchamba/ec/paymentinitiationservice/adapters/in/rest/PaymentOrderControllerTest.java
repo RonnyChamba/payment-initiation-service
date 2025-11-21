@@ -4,6 +4,7 @@ import com.serviciosrchamba.ec.api.model.*;
 import com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql.entity.PaymentOrderEntity;
 import com.serviciosrchamba.ec.paymentinitiationservice.adapters.out.mysql.repository.PaymentOrderJpaRepository;
 import com.serviciosrchamba.ec.paymentinitiationservice.domain.model.PaymentOrderStatus;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -38,6 +39,10 @@ class PaymentOrderControllerTest {
     @ServiceConnection
     static MySQLContainer<?> mysql = new MySQLContainer<>("mysql:8.0");
 
+    @BeforeEach
+    void cleanDatabase() {
+        repo.deleteAll();
+    }
     @Test
     void shouldCreatePaymentOrder() {
         var request = new PaymentOrderInitiationRequest(

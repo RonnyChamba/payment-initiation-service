@@ -1,9 +1,10 @@
 spring.application.name=payment-initiation-service
-server.servlet.context-path=/apifacturacion/v2
-spring.datasource.url=jdbc:mysql://localhost:3306/paymentdb
-spring.datasource.username=XXXXXXXXXXXX
-spring.datasource.password=XXXXXXXXXXXXX
-spring.jpa.hibernate.ddl-auto=update
+
+spring.datasource.url=${SPRING_DATASOURCE_URL}
+spring.datasource.username=${SPRING_DATASOURCE_USERNAME}
+spring.datasource.password=${SPRING_DATASOURCE_PASSWORD}
+spring.jpa.hibernate.ddl-auto=${  SPRING_JPA_HIBERNATE_DDL_AUTO}
+
 # Configuracion personalizada para HikariCP
 # Maximo 20 conexiones activas
 spring.datasource.hikari.maximum-pool-size=20

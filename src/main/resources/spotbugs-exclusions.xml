@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+    <!-- Excluir todo el paquete generado por OpenAPI -->
+    <Match>
+        <Package name="com.serviciosrchamba.ec.api.model"/>
+    </Match>
+
+    <Match>
+        <Package name="com.serviciosrchamba.ec.api"/>
+    </Match>
+</FindBugsFilter>
