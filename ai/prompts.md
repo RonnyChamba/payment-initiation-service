@@ -44,3 +44,10 @@ Dame solo la seccion a modificar con los cambios respectivos.
 Generar tests unitarios para Spring Boot 3: lógica de dominio, MapStruct y validación de @Valid
 usa Java la sintaxis de Java 17 y Junit5 y Mockito, genera dos casos de pruebas para los casos
 donde obtenemos informacion, para el segundo caso valida que lanze la exception NotFoundException.
+
+
+# Generación de pruebas de integracion
+
+Requiero que generes 3 pruebas de integración utilizando testContainer  para mysql, considera 
+los casos de uso que hemos venido trabajando. Prueba varios escenarios, desde la capa entrada Rest hasta que se persiste 
+la informacion. Prueba asserciones para los codigo https comunies. Dame pasos a considerar para los test con el objetivo de asegurar la calidad del codigo.

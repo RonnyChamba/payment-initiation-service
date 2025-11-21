@@ -61,3 +61,11 @@ se cambio por las anotaciones @Mock y @InjectMocks, se hizo ajustes en la sintax
 
 Se agreggo en cada test la verificacion del llamado al metodo que se hace mock para asegurar que se
 esta llamando al metodo,
+
+# Generación de pruebas de integracion
+La ai me proporciono una base para mis pruebas de integracion, sin embargo se hizo ajustes en ciertos aspectos, como:
+ en la configuracion para iniciar el servicio de testContainer, se simplifico la creacion del datasource reduciendo codigo extra.
+aprovechando que springBott >3.1.
+
+Se agregaron varias casos de unos para validar la excepciones NotFounException y Error de campos obligatorios
+de nuestros controladores. Se agrego mas asserEqual en cada prueba para calid

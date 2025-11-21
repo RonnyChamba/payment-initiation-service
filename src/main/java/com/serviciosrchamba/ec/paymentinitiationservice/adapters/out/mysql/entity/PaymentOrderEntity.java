@@ -9,6 +9,7 @@ import lombok.Setter;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.util.Objects;
 import java.util.UUID;
 
 @Entity
@@ -55,7 +56,9 @@ public class PaymentOrderEntity {
 
     @PrePersist
     public void prePersist() {
-        paymentOrderId = UUID.randomUUID().toString();
+        paymentOrderId = Objects.isNull(paymentOrderId)
+                ? UUID.randomUUID().toString()
+                : paymentOrderId;
         status = PaymentOrderStatus.PENDING.name();
         createdAt = OffsetDateTime.now();
     }
